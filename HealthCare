@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class PatientHealthRecord {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("=== Patient Health Record System ===");
+
+        System.out.print("Enter Patient Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Age: ");
+        int age = sc.nextInt();
+
+        System.out.print("Enter Heart Rate (bpm): ");
+        int heartRate = sc.nextInt();
+
+        System.out.print("Enter Body Temperature (°C): ");
+        double temp = sc.nextDouble();
+
+        System.out.println("\n--- Patient Report ---");
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Heart Rate: " + heartRate + " bpm");
+        System.out.println("Temperature: " + temp + " °C");
+
+        if (heartRate < 60 || heartRate > 100) {
+            System.out.println("Alert: Abnormal Heart Rate!");
+        } else {
+            System.out.println("Heart Rate: Normal");
+        }
+
+        if (temp > 37.5) {
+            System.out.println("Alert: Fever Detected!");
+        } else {
+            System.out.println("Temperature: Normal");
+        }
+
+        sc.close();
+    }
+}
